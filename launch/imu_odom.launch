@@ -1,0 +1,18 @@
+<launch>
+  <!-- 仅 IMU 里程计 -->
+  <arg name="enable_imu" default="true" />
+  <arg name="imu_topic" default="/imu/data" />
+  <arg name="odom_topic" default="/odom" />
+
+  <group if="$(arg enable_imu)">
+    <node pkg="serial_imu" name="HI226" type="serial_imu" output="screen">
+      <remap from="/imu/data_raw" to="$(arg imu_topic)" />
+    </node>
+  </group>
+
+  <node pkg="scout_imu_odom" type="imu_odom_node.py" name="imu_odom" output="screen">
+    <rosparam file="$(find scout_imu_odom)/config/imu_odom.yaml" command="load" />
+    <param name="imu_topic" value="$(arg imu_topic)" />
+    <param name="odom_topic" value="$(arg odom_topic)" />
+  </node>
+</launch>

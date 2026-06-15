@@ -1,0 +1,38 @@
+# IMU 里程计参数（加载到 /imu_odom 命名空间）
+
+imu_topic: /imu/data
+odom_topic: /odom
+odom_frame: odom
+base_frame: base_footprint
+
+# 使用 IMU 四元数作为姿态；false 时仅用 z 轴角速度积分 yaw
+use_imu_orientation: true
+
+# 平面模式：只发布 x/y/yaw，忽略 z/roll/pitch
+use_2d: true
+
+# 是否积分得到位置
+integrate_position: true
+
+# IMU + 轮速融合（需 scout_base 发布 /scout_status）
+use_wheel_fusion: true
+scout_status_topic: /scout_status
+wheel_timeout: 0.3
+wheel_linear_scale: 1.0
+wheel_angular_scale: 1.0
+# 角速度融合：1.0=纯 IMU 陀螺仪，0.0=纯轮速角速度
+yaw_rate_fusion_alpha: 0.8
+# 轮速超时后是否回退 IMU 加速度积分（false=停止位置积分，仅更新姿态）
+fallback_imu_position: false
+
+# 纯 IMU 回退模式：静止时速度衰减系数（0~1，越大衰减越快）
+velocity_decay: 0.02
+
+# 重力加速度 (m/s^2)
+gravity: 9.80665
+
+# 是否发布 odom -> base_footprint TF
+publish_tf: true
+
+# 两次 IMU 间隔超过该值则跳过（秒）
+max_dt: 0.5
